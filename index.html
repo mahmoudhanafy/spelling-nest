@@ -1,22 +1,160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spelling Nest</title>
-<meta name="description" content="Weekly UK spelling practice for Years 1 to 6, 10 minutes a day.">
-<link rel="stylesheet" href="style.css">
+<title>Spelling Robin</title>
+<meta name="claude:search" content="The home page of Spelling Robin, a weekly spelling app for children in Years 1 to 6. It shows the app's screens, how a word grows from an egg to a chick, the games and what is free. Drawn in coloured pencil on warm paper with a robin and a tree of nests. An app landing page or product website.">
+<meta name="description" content="Spelling Robin turns the week's school spellings into ten minutes your child can enjoy. For Years 1 to 6, on iPhone and iPad.">
+<link rel="canonical" href="https://spellingrobin.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spelling Robin">
+<meta property="og:url" content="https://spellingrobin.co.uk/">
+<meta property="og:title" content="Spelling Robin: watch their spellings hatch">
+<meta property="og:description" content="The week’s school spellings in ten minutes a day. Years 1 to 6, free to start.">
+<meta property="og:image" content="https://spellingrobin.co.uk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pip the robin flying to a blossom tree full of nests">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<main>
-<header><img src="pip.png" alt=""><a href="./">Spelling Nest</a></header>
-<h1>Spelling Nest</h1>
-<p>Weekly UK spelling practice for Years 1 to 6, 10 minutes a day. Word lists follow the spelling appendix of the National Curriculum in England.</p>
-<div class="card">
-<p>Everything about your children stays on your device. No accounts, no adverts, no tracking.</p>
-<p class="links"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:spelling.nest.app@gmail.com">Contact us</a></p>
-</div>
-<footer><p>© 2026 Sara Hassan. Spelling Nest is not affiliated with the Department for Education or the Standards and Testing Agency.</p></footer>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="img/face.webp" alt="" width="44" height="44">Spelling Robin</a>
+  <nav aria-label="Page">
+    <a href="#how">How it works</a><a href="#games">Games</a><a href="#free">Free and Plus</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="say">
+    <h1>Watch their spellings hatch</h1>
+    <p class="lead">Spelling Robin turns this week’s school spellings into ten minutes your child can enjoy. Every word starts as an egg. Learn it, and it hatches.</p>
+    <p class="act"><a class="badge" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="194" height="65"></a></p>
+    <p class="fine">For Years 1 to 6. Free to start, on iPhone and iPad.</p>
+  </div>
+  <div class="tree">
+    <img class="t" src="img/tree-spring.webp" width="818" height="1052" alt="A pencil-drawn blossom tree with six nests. Four have a chick in them and two have an egg">
+    <img class="fly" src="img/fly.webp" width="253" height="253" alt="Pip the robin, flying">
+  </div>
+</section>
+
+<section class="watch" aria-labelledby="watch-h">
+  <div class="show">
+    <div class="clip"><video id="clip" src="video/hatch.mp4" poster="video/hatch.webp" width="720" height="812" muted loop playsinline preload="metadata" aria-label="In the app: the letters of the word friend are put in order, its egg hatches, and a chick pops out"></video></div>
+    <button id="sound" type="button">Play with sound</button><button id="stop" type="button">Play the clip</button>
+  </div>
+  <div>
+    <h2 id="watch-h">Every word starts as an egg</h2>
+    <ol>
+      <li><img src="img/egg.webp" alt="" width="256" height="256"><div><h3>Ten words, ten eggs</h3><p>One nest for each week of the school year.</p></div></li>
+      <li><img src="img/hatch.webp" alt="" width="256" height="256"><div><h3>Spell it right, it hatches</h3><p>Right first time, and out peeps a chick.</p></div></li>
+      <li><img src="img/chick.webp" alt="" width="256" height="256"><div><h3>Right again on another day</h3><p>Now it’s one of Pip’s chicks.</p></div></li>
+      <li><img src="img/cheer.webp" alt="" width="256" height="256"><div><h3>Pip checks it’s still there</h3><p>A few days later, so it isn’t forgotten.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rows" id="how">
+  <article>
+    <div class="stage sky"><img src="img/screen-home.webp" width="640" height="1387" alt="The app’s home: a tree with a nest for each school week" loading="lazy"></div>
+    <div class="txt"><h2>This week’s words, ready to go</h2><p>Open the app and this week’s nest is waiting. The lists are built on the National Curriculum, one for every school week from Year 1 to Year 6.</p><p>Ten minutes a day is plenty.</p></div>
+  </article>
+  <article class="flip" id="games">
+    <div class="stage peach"><img src="img/screen-build.webp" width="640" height="1387" alt="Build It: hear the word, then put its letters in order" loading="lazy"></div>
+    <div class="txt"><h2>Five games and a practice test</h2><p>Every word is read aloud in a clear British voice, with its meaning and a sentence. Three levels keep it from being too easy or too hard.</p>
+    <div class="hear" role="group" aria-label="Hear the word vein, as the app reads it">
+      <button type="button" data-clip="word"><img src="img/speaker.webp" alt="" width="185" height="185">Hear the word</button>
+      <button type="button" data-clip="sentence"><img src="img/speaker.webp" alt="" width="185" height="185">In a sentence</button>
+      <button type="button" data-clip="meaning"><img src="img/speaker.webp" alt="" width="185" height="185">Its meaning</button>
+    </div>
+    <ul class="icons">
+      <li><img src="img/game-blocks.webp" alt="" width="278" height="244">Build It</li>
+      <li><img src="img/game-puzzle.webp" alt="" width="281" height="241">Fill It</li>
+      <li><img src="img/game-bubble.webp" alt="" width="288" height="235">Name It</li>
+      <li><img src="img/game-glass.webp" alt="" width="250" height="252">Spot It</li>
+      <li><img src="img/game-helppip.webp" alt="" width="239" height="259">Help Pip</li>
+      <li><img src="img/test.webp" alt="" width="206" height="204">Test me</li>
+    </ul></div>
+  </article>
+  <article>
+    <div class="stage sun"><img src="img/screen-list.webp" width="640" height="1387" alt="A list from school, typed into the app: whisper, weather, island and more" loading="lazy"></div>
+    <div class="txt"><h2>Got a list from school?</h2><p>Type it in, or scan the sheet with the camera, and practise those exact words in the same games. The sheet is read on your device and never uploaded.</p><p>If a word is one the app doesn’t know, record it in your own voice.</p></div>
+  </article>
+  <article class="flip">
+    <div class="stage sky"><img src="img/screen-support.webp" width="640" height="1387" alt="Learning support: a dyslexia-friendly font, calm mode and easier touch" loading="lazy"></div>
+    <div class="txt"><h2>Made to suit your child</h2><p>Dyslexia-friendly fonts, wider spacing, coloured backgrounds, bigger buttons and a calm mode with fewer sounds. Learning support is free for everyone.</p></div>
+  </article>
+</section>
+
+<section class="quiet">
+  <img src="img/pip-spring.webp" alt="Pip the robin holding a sprig of blossom" width="360" height="360">
+  <div><h2>No adverts. No accounts.</h2><p>Your children’s names, words and progress stay on your device. Payments and links out of the app sit behind a grown-up check.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
+</section>
+
+<section class="free" id="free">
+  <h2>Start free, stay free if you like</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Free for good</h3>
+      <ul><li>The first half-term of every year, Autumn weeks 1 to 6</li><li>The first set of Tricky words</li><li>All five games, Test me, stickers and Learning support</li></ul>
+    </div>
+    <div class="card blue">
+      <h3>Spelling Robin Plus</h3>
+      <ul><li>Every week of the school year, in every year</li><li>Your own school lists, typed in or scanned</li><li>Every set of Tricky words</li><li>SATs spelling practice for Years 5 and 6</li><li>Worksheets and tests to print</li></ul>
+      <p>One month free, then from £2.99 a month for every child on the device. Cancel any time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ask">
+  <h2>Good to know</h2>
+  <details><summary>Does it follow the National Curriculum?</summary><p>The weekly lists are built on the spelling appendix of the National Curriculum in England. The app isn’t made or approved by the Department for Education.</p></details>
+  <details><summary>Can brothers and sisters share it?</summary><p>Yes. Each child has a birdhouse of their own, with their own year, words and progress. One Plus subscription covers every child on the device.</p></details>
+  <details><summary>Is it on Android?</summary><p>Not yet. It’s being tested and will come to Google Play.</p></details>
+  <details><summary>Will my child’s progress move to a new device?</summary><p>Progress stays on the device, so nothing is stored online. A backup file moves it to another one.</p></details>
+</section>
+
+<section class="end">
+  <img src="img/nest-gold.webp" alt="" width="300" height="222">
+  <h2>This week’s nest is waiting</h2>
+  <p class="act"><a class="badge" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="194" height="65"></a></p>
+</section>
+
 </main>
+
+<footer>
+  <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:hello@spellingrobin.co.uk">hello@spellingrobin.co.uk</a></p>
+  <p>© 2026 Sara Hassan. Spelling Robin is not affiliated with the Department for Education or the Standards and Testing Agency. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script>
+// The clip plays by itself unless the reader has asked for less movement; the button stops it.
+const clip = document.getElementById("clip"), stop = document.getElementById("stop");
+const voice = new Audio();
+const label = () => { stop.textContent = clip.paused ? "Play the clip" : "Pause the clip"; };
+clip.addEventListener("play", label); clip.addEventListener("pause", label);
+// With sound: from the start, once; then it goes back to playing quietly.
+const sound = document.getElementById("sound");
+const quiet = () => { clip.muted = true; clip.loop = true; sound.textContent = "Play with sound"; };
+sound.addEventListener("click", () => {
+  if (!clip.muted) return quiet();
+  voice.pause(); clip.currentTime = 0; clip.muted = false; clip.loop = false; sound.textContent = "Turn the sound off";
+  clip.play().catch(quiet);
+});
+clip.addEventListener("ended", () => { quiet(); clip.play().catch(() => {}); });
+stop.addEventListener("click", () => { clip.paused ? clip.play().catch(() => {}) : clip.pause(); });
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) clip.play().catch(() => {});
+// The app's own voice: one clip at a time.
+document.querySelectorAll("[data-clip]").forEach((b) => b.addEventListener("click", () => {
+  quiet();
+  voice.src = `voice/${b.dataset.clip}.mp3`;
+  voice.play().catch(() => {});
+}));
+</script>
 </body>
 </html>
