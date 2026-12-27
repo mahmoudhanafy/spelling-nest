@@ -1,4 +1,4 @@
-/* Spelling Nest's web pages (privacy policy, terms of use): the app's robin colours, fonts and cards
+/* Spelling Robin's web pages (privacy policy, terms of use): the app's robin colours, fonts and cards
    (the app's design system: src/theme.ts). The fonts are the app's own files, served from this site,
    so the pages still load nothing from other sites. */
 @font-face { font-family: "Fredoka"; src: url(fonts/Fredoka_600SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }

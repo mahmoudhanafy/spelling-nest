@@ -21,12 +21,15 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
+<span id="edge"></span>
 
 <header class="top">
-  <a class="brand" href="#top"><img src="img/face.webp" alt="" width="44" height="44">Spelling Robin</a>
-  <nav aria-label="Page">
-    <a href="#how">How it works</a><a href="#games">Games</a><a href="#free">Free and Plus</a>
+  <a class="brand" href="#top"><img class="face" src="img/face.webp" alt="" width="44" height="44"><img class="name" src="img/title.webp" alt="Spelling Robin" width="790" height="174"></a>
+  <nav aria-label="Page" id="menu">
+    <a href="#how">How it works</a><a href="#try">Try a word</a><a href="#games">Games</a><a href="#free">Free and Plus</a>
   </nav>
+  <a class="get" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
 </header>
 
 <main id="top">
@@ -60,6 +63,35 @@
   </div>
 </section>
 
+<section class="try" id="try" aria-labelledby="try-h">
+  <div class="ask-you">
+    <h2 id="try-h">Now you hatch one</h2>
+    <p>Listen to the word, then tap its letters in order. Your child does this in Build It, one of the five games.</p>
+  </div>
+  <div class="game" id="game">
+    <img class="egg" id="egg" src="img/egg.webp" alt="An egg, waiting to hatch" width="256" height="256">
+    <div class="say-it">
+      <button type="button" id="say-word"><img src="img/speaker.webp" alt="" width="185" height="185">Hear the word</button>
+      <button type="button" id="say-sentence"><img src="img/speaker.webp" alt="" width="185" height="185">In a sentence</button>
+    </div>
+    <p class="means">To go up using your hands and feet.</p>
+    <div class="slots" id="slots" role="img" aria-label="Five empty boxes"></div>
+    <div class="tiles" id="tiles" role="group" aria-label="Letters"></div>
+    <p class="note" id="note" role="status">Tap the speaker to begin.</p>
+    <button class="undo" type="button" id="undo" disabled>Undo</button>
+  </div>
+</section>
+
+<section class="sums" aria-labelledby="sums-h">
+  <h2 id="sums-h">All inside the app</h2>
+  <ul>
+    <li><b>6</b>school years</li>
+    <li><b>36</b>weeks of words in each</li>
+    <li><b>Nearly 6,000</b>words</li>
+  </ul>
+  <p>Every word is read aloud in a clear British voice, with its own meaning and sentence.</p>
+</section>
+
 <section class="rows" id="how">
   <article>
     <div class="stage sky"><img src="img/screen-home.webp" width="640" height="1387" alt="The app’s home: a tree with a nest for each school week" loading="lazy"></div>
@@ -67,7 +99,7 @@
   </article>
   <article class="flip" id="games">
     <div class="stage peach"><img src="img/screen-build.webp" width="640" height="1387" alt="Build It: hear the word, then put its letters in order" loading="lazy"></div>
-    <div class="txt"><h2>Five games and a practice test</h2><p>Every word is read aloud in a clear British voice, with its meaning and a sentence. Three levels keep it from being too easy or too hard.</p>
+    <div class="txt"><h2>Five games and a practice test</h2><p>Three levels keep it from being too easy or too hard.</p>
     <div class="hear" role="group" aria-label="Hear the word vein, as the app reads it">
       <button type="button" data-clip="word"><img src="img/speaker.webp" alt="" width="185" height="185">Hear the word</button>
       <button type="button" data-clip="sentence"><img src="img/speaker.webp" alt="" width="185" height="185">In a sentence</button>
@@ -153,6 +185,76 @@ sound.addEventListener("click", () => {
 clip.addEventListener("ended", () => { quiet(); clip.play().catch(() => {}); });
 stop.addEventListener("click", () => { clip.paused ? clip.play().catch(() => {}) : clip.pause(); });
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) clip.play().catch(() => {});
+// The header keeps the page's paper behind it once the page moves, and offers the download once the
+// big button has gone out of sight.
+const head = document.querySelector(".top");
+new IntersectionObserver(([e]) => head.classList.toggle("moved", !e.isIntersecting)).observe(document.getElementById("edge"));
+new IntersectionObserver(([e]) => head.classList.toggle("offer", !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: "-70px 0px 0px" }).observe(document.querySelector(".hero .badge"));
+
+// On a phone or a tablet the page's links open from the menu button.
+const burger = document.getElementById("burger");
+const menu = (open) => { head.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => menu(!head.classList.contains("open")));
+document.getElementById("menu").addEventListener("click", () => menu(false));
+document.addEventListener("click", (e) => { if (!head.contains(e.target)) menu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.classList.contains("open")) { menu(false); burger.focus(); } });
+
+// Try a word: Build It with one word. All its letters are different, so each has one box.
+const WORD = "climb", MIXED = ["m", "i", "b", "c", "l"];
+const $ = (id) => document.getElementById(id);
+const fx = new Audio(), picked = [];
+let done = false, slips = 0;
+const play = (name) => { quiet(); fx.pause(); voice.src = `voice/${name}.mp3`; return voice.play().catch(() => {}); };
+const beep = (name) => { fx.src = `voice/${name}.mp3`; fx.play().catch(() => {}); };
+for (const _ of WORD) $("slots").append(document.createElement("span"));
+for (const letter of MIXED) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = letter;
+  b.addEventListener("click", () => add(b));
+  $("tiles").append(b);
+}
+const tiles = [...$("tiles").children], slots = [...$("slots").children];
+function draw() {
+  slots.forEach((s, i) => { s.textContent = picked[i]?.textContent ?? ""; });
+  tiles.forEach((t) => { t.disabled = done || picked.includes(t); });
+  $("undo").disabled = !done && !picked.length;
+  $("undo").textContent = done ? "Play again" : "Undo";
+  $("slots").setAttribute("aria-label", picked.length ? `So far: ${picked.map((t) => t.textContent).join(", ")}` : "Five empty boxes");
+}
+function add(tile) {
+  picked.push(tile); draw();
+  if (picked.length < WORD.length) { beep("tap"); $("note").textContent = ""; return; }
+  const spelt = picked.map((t) => t.textContent).join("");
+  if (spelt === WORD) return hatch();
+  // Not yet: the letters that are right from the start stay, the others go back.
+  slips++; beep("wrong");
+  tiles.forEach((t) => { t.disabled = true; }); $("undo").disabled = true;
+  $("slots").classList.add("no");
+  $("note").textContent = slips === 1 ? "Nearly! One letter makes no sound." : "Nearly! It ends with a b you can’t hear.";
+  setTimeout(() => {
+    let right = 0; while (spelt[right] === WORD[right]) right++;
+    picked.length = right; $("slots").classList.remove("no"); draw(); play("try-word");
+  }, 1100);
+}
+function hatch() {
+  done = true; draw(); beep("right");
+  $("game").classList.add("done"); $("egg").classList.add("shake");
+  $("note").textContent = "It hatched! In the app it comes back another day.";
+  setTimeout(() => {
+    $("egg").src = "img/hatch.webp"; $("egg").alt = "The egg has hatched and a chick is peeping out";
+    $("egg").classList.replace("shake", "pop"); play("try-word");
+  }, 650);
+}
+$("undo").addEventListener("click", () => {
+  if (!done) { picked.pop(); return draw(); }
+  done = false; slips = 0; picked.length = 0; $("game").classList.remove("done"); $("egg").classList.remove("pop");
+  $("egg").src = "img/egg.webp"; $("egg").alt = "An egg, waiting to hatch"; $("note").textContent = "";
+  draw(); play("try-word");
+});
+$("say-word").addEventListener("click", () => { play("try-word"); if (!picked.length && !done) $("note").textContent = "Now tap the letters in order."; });
+$("say-sentence").addEventListener("click", () => play("try-sentence"));
+draw();
+new Image().src = "img/hatch.webp";
 // The app's own voice: one clip at a time.
 document.querySelectorAll("[data-clip]").forEach((b) => b.addEventListener("click", () => {
   quiet();
