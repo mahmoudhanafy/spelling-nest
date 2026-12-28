@@ -134,4 +134,5 @@ button.print{border:0;cursor:pointer}
   html,body.lcwc{background:#fff!important;margin:0}
   body.lcwc>:not(.ownprint){display:none!important}
   .ownprint{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  .ownprint svg+svg{break-before:page;page-break-before:always}
 }

@@ -59,7 +59,7 @@
 <input id="own-note" type="text" maxlength="60" autocomplete="off" placeholder="Class 3B, tricky words">
 <label for="own-words">Your words</label>
 <textarea id="own-words" rows="12" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="true" placeholder="because&#10;friend&#10;people"></textarea>
-<p class="count" id="own-count" role="status">Up to 12 words. Your words stay on this device.</p>
+<p class="count" id="own-count" role="status">Up to 36 words, 12 on each sheet. Your words stay on this device.</p>
 <div class="go"><button type="button" class="print" id="own-go">Print my sheet</button><a class="plain" href="print/look-cover-write-check-blank.pdf">or print an empty sheet</a></div>
 </div>
 
@@ -88,15 +88,16 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.cla
 // page measured in millimetres) so that it prints the same in every browser, whatever margins the
 // browser adds. It follows the empty sheet that lcwc.py prints (look-cover-write-check-blank.pdf):
 // same places, sizes and colours. Nothing typed leaves this page.
-const ownBox = document.getElementById("own-sheet"), ownWords = document.getElementById("own-words"), ownNote = document.getElementById("own-note"), ownCount = document.getElementById("own-count");
-const MOST = 12, ROWS = 10, LONGEST = 24;
+const ownBox = document.getElementById("own-sheet"), ownWords = document.getElementById("own-words"), ownNote = document.getElementById("own-note"), ownCount = document.getElementById("own-count"), ownGo = document.getElementById("own-go");
+const SHEET = 12, MOST = 36, ROWS = 10, LONGEST = 24;
+ownCount.dataset.empty = ownCount.textContent;
 const KEPT = "Your words stay on this device.";
 const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const typed = () => ownWords.value.split("\n").map((s) => s.trim().replace(/\s+/g, " ").slice(0, LONGEST)).filter(Boolean);
 // How wide a word is, for each millimetre of its size.
 const pen = document.createElement("canvas").getContext("2d");
 const wide = (s) => { pen.font = "600 100px Nunito, sans-serif"; return pen.measureText(s).width / 100; };
-function ownSheet(words, note) {
+function ownSheet(words, note, page) {
   const C = "#A84F24", INK = "#4C2710", SOFT = "#6E4B2A", GREY = "#5E4B38", LINE = "#D8C8AC", CREAM = "#FBF3E4", RUST = "#C4622F";
   const HAND = 'font-family="HandPrint,Hand,cursive" font-weight="400"', NUN = 'font-family="Nunito,sans-serif" font-weight="600"';
   const t = (x, y, size, fill, font, s, more = "") => `<text x="${x}" y="${y.toFixed(2)}" font-size="${size}" fill="${fill}" ${font}${more}>${s}</text>`;
@@ -124,8 +125,8 @@ function ownSheet(words, note) {
     s += `<rect x="${x + 0.2}" y="${y + 0.2}" width="44.225" height="17.6" rx="3" fill="${CREAM}" stroke="${LINE}" stroke-width="0.4"/>`;
     s += t(x + 3.2, y + 7, 5.47, C, HAND, a) + t(x + 3.2, y + 10.91, 3.03, GREY, NUN, b) + t(x + 3.2, y + 14.7, 3.03, GREY, NUN, c);
   });
-  s += `<clipPath id="own-edge"><rect x="12.2" y="${top + 0.2}" width="185.6" height="${(bottom - top - 0.4).toFixed(2)}" rx="3"/></clipPath>`;
-  s += `<rect x="12" y="${top}" width="186" height="${head + 0.4}" fill="${CREAM}" clip-path="url(#own-edge)"/>`;
+  s += `<clipPath id="own-edge-${page}"><rect x="12.2" y="${top + 0.2}" width="185.6" height="${(bottom - top - 0.4).toFixed(2)}" rx="3"/></clipPath>`;
+  s += `<rect x="12" y="${top}" width="186" height="${head + 0.4}" fill="${CREAM}" clip-path="url(#own-edge-${page})"/>`;
   for (let i = 0; i < n; i++) s += line(12.4, first + i * row + 0.2, 197.6, first + i * row + 0.2, LINE, 0.4);
   for (let i = 1; i < 5; i++) s += line(cols[i] + 0.2, top, cols[i] + 0.2, bottom, LINE, 0.4);
   s += line(cols[1] + 0.2, first, cols[1] + 0.2, bottom - 0.4, C, 0.42, ' stroke-dasharray="1.2 1.2"');
@@ -141,15 +142,38 @@ function ownSheet(words, note) {
   s += t(105, 289.55, 2.61, SOFT, NUN, "© 2026 Spelling Robin. Free to print for home and classroom use. Not for resale or republishing.", ' text-anchor="middle"');
   return s + "</svg>";
 }
-// The sheet is always ready behind the page, so the browser's own Print prints it too.
+// The box takes no more than MOST words: one more is not typed at all, and a longer list pasted in
+// is cut there (the line under the box says so).
+let ownLast = "";
+function ownLimit() {
+  const lines = ownWords.value.split("\n");
+  const count = (list) => list.filter((line) => line.trim()).length;
+  let n = 0;
+  const over = lines.findIndex((line) => line.trim() && ++n > MOST);
+  if (over >= 0) {
+    const full = count(lines) === MOST + 1 && count(ownLast.split("\n")) === MOST;
+    const at = ownWords.selectionStart - (ownWords.value.length - ownLast.length);
+    ownWords.value = full ? ownLast : lines.slice(0, over).join("\n");
+    if (full) ownWords.setSelectionRange(Math.max(0, at), Math.max(0, at));
+  }
+  ownLast = ownWords.value;
+  return over >= 0;
+}
+// The sheets are always ready behind the page, so the browser's own Print prints them too. More
+// than 12 words go on to another sheet, as in the app.
 function ownDraw() {
-  const all = typed(), words = all.slice(0, MOST);
-  ownBox.innerHTML = ownSheet(words, ownNote.value.trim().replace(/\s+/g, " "));
-  ownCount.textContent = all.length > MOST ? `Only the first ${MOST} words will print. ${KEPT}` : `${words.length} of ${MOST} words. ${KEPT}`;
+  const cut = ownLimit(), words = typed(), note = ownNote.value.trim().replace(/\s+/g, " "), pages = [];
+  // Shared out evenly (20 words are 10 and 10), so no sheet is left with one word.
+  const sheets = Math.max(1, Math.ceil(words.length / SHEET)), each = Math.ceil(words.length / sheets);
+  for (let i = 0; i < sheets; i++) pages.push(ownSheet(words.slice(i * each, (i + 1) * each), note, i));
+  ownBox.innerHTML = pages.join("");
+  const many = pages.length > 1, count = `${words.length} ${words.length === 1 ? "word" : "words"} on ${pages.length} ${many ? "sheets" : "sheet"}.`;
+  ownCount.textContent = cut ? `${MOST} words is the most you can print at once.` : words.length ? `${count} ${KEPT}` : ownCount.dataset.empty;
+  ownGo.textContent = many ? "Print my sheets" : "Print my sheet";
 }
 ownWords.addEventListener("input", ownDraw);
 ownNote.addEventListener("input", ownDraw);
-document.getElementById("own-go").addEventListener("click", () => {
+ownGo.addEventListener("click", () => {
   if (!typed().length) { ownCount.textContent = "Type a word first, then print."; ownWords.focus(); return; }
   ownDraw();
   window.print();
