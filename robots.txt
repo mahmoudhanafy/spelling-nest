@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spellingrobin.co.uk/sitemap.xml
