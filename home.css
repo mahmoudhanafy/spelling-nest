@@ -63,6 +63,7 @@ nav{display:flex;gap:26px}nav a{color:var(--ink);text-decoration:none;font-size:
 .sums ul{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,3.4vw,44px)}
 .sums p{max-width:680px;margin:26px auto 0;font-size:18.5px}
 .sums .sign{color:var(--rust);font:400 40px/58px Hand,cursive}
+.sheets{padding-top:0;text-align:center}.sheets p{max-width:680px;margin:18px auto 0;font-size:18.5px}.sheets a{padding:12px 0;color:var(--rust)}
 .totals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(36px,6vw,90px)}.sums .totals p{max-width:320px;margin:24px 0 0;line-height:1.45}
 .sums li{line-height:1.45}.sums b{display:block;margin-bottom:6px;color:var(--rust);font:400 58px/1 Hand,cursive}
 
@@ -131,7 +132,7 @@ details p{padding-bottom:20px;max-width:40em}
 footer{background:var(--ink);color:#F8EBD6;padding:36px max(var(--gut),calc((100vw - 1180px)/2));font-size:15px}
 footer a{color:#FBD9BD;margin-right:26px;display:inline-block;padding:8px 0;overflow-wrap:anywhere}footer p+p a{margin-right:0}footer p+p{margin-top:14px;max-width:62em}
 
-@media(max-width:940px){
+@media(max-width:1279px){
   .burger{display:grid}
   nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:6px max(var(--gut),18px) 14px;background:var(--paper) url(img/paper.webp) top center/900px;border-bottom:2px solid #DCC6A2;box-shadow:0 12px 18px rgba(90,58,30,.16)}
   .open nav{display:flex}nav a{font:400 24px/1.2 Hand,cursive;padding:13px 2px;text-align:left}nav a+a{border-top:2px solid #E6D3B1}
