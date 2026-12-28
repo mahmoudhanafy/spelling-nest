@@ -162,6 +162,7 @@ function ownLimit() {
 // The sheets are always ready behind the page, so the browser's own Print prints them too. More
 // than 12 words go on to another sheet, as in the app.
 function ownDraw() {
+  ownReady = null;
   const cut = ownLimit(), words = typed(), note = ownNote.value.trim().replace(/\s+/g, " "), pages = [];
   // Shared out evenly (20 words are 10 and 10), so no sheet is left with one word.
   const sheets = Math.max(1, Math.ceil(words.length / SHEET)), each = Math.ceil(words.length / sheets);
@@ -175,9 +176,85 @@ ownWords.addEventListener("input", ownDraw);
 ownNote.addEventListener("input", ownDraw);
 ownGo.addEventListener("click", () => {
   if (!typed().length) { ownCount.textContent = "Type a word first, then print."; ownWords.focus(); return; }
+  if (ownReady) { ownSend(ownReady); return; }
+  if (ownBusy) return;
+  ownBusy = true;
   ownDraw();
+  // A browser that puts in a print of its own (Chrome on an iPhone) sends no event, but it does print.
+  ownPrinted = !/\[native code\]/.test(Function.prototype.toString.call(window.print));
+  const asked = performance.now();
   window.print();
+  // Inside another app (Instagram, Facebook, Google) the page's print does nothing at all, and no
+  // print event comes. Safari's own comes a moment late, so wait for it before doing anything else.
+  const look = () => {
+    if (ownPrinted) { ownBusy = false; return; }
+    if (performance.now() - asked < 1200) { setTimeout(look, 60); return; }
+    ownPdf().then((file) => { ownBusy = false; ownSend(file); }, () => { ownBusy = false; ownCount.textContent = NO_PRINT; });
+  };
+  look();
 });
+// There the sheets are made into a PDF on the device and handed to the phone's own share window,
+// which has Print and Save to Files in it.
+const NO_PRINT = "Printing doesn't work inside this app. Open this page in Safari or Chrome to print.";
+let ownPrinted = false, ownBusy = false, ownReady = null, ownParts = null;
+addEventListener("beforeprint", () => { ownPrinted = true; });
+async function ownSend(file) {
+  if (!navigator.canShare || !navigator.canShare({ files: [file] })) { ownCount.textContent = NO_PRINT; return; }
+  try {
+    await navigator.share({ files: [file] });
+    ownReady = null;
+  } catch (e) {
+    // Closed by the visitor: nothing to say. Too long since the tap: the next tap opens it at once.
+    if (e.name === "AbortError" || e.name === "InvalidStateError") ownReady = null;
+    else if (e.name === "NotAllowedError" && !ownReady) { ownReady = file; ownCount.textContent = "Your sheet is ready. Tap the button once more to print."; }
+    else { ownReady = null; ownCount.textContent = NO_PRINT; }
+  }
+}
+// A picture knows nothing of the page's files, so its drawings and its two fonts are put inside it.
+const ownData = async (url) => {
+  const got = await fetch(url);
+  if (!got.ok) throw new Error(url);
+  const blob = await got.blob();
+  return new Promise((done, bad) => { const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob); });
+};
+async function ownPdf() {
+  ownParts ||= Promise.all(["img/title.webp", "img/pip-stand.webp", "fonts/PatrickHand-print.ttf", "fonts/Nunito_600SemiBold.ttf"].map(ownData));
+  ownParts.catch(() => { ownParts = null; });
+  const [title, pip, hand, nunito] = await ownParts;
+  const W = 1654, H = 2339, canvas = document.createElement("canvas"), g = canvas.getContext("2d"), pages = [];
+  canvas.width = W; canvas.height = H;
+  for (const sheet of ownBox.children) {
+    const svg = new XMLSerializer().serializeToString(sheet).replace("img/title.webp", title).replace("img/pip-stand.webp", pip)
+      .replace('viewBox="-5 0 220 292">', `viewBox="0 0 210 297" width="${W}" height="${H}"><style>@font-face{font-family:HandPrint;src:url(${hand})}@font-face{font-family:Nunito;src:url(${nunito})}</style><rect width="210" height="297" fill="#fff"/>`);
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await img.decode();
+    // Safari's first drawing can come before the picture's own fonts and drawings are ready.
+    g.drawImage(img, 0, 0);
+    await new Promise((done) => setTimeout(done, 150));
+    g.drawImage(img, 0, 0);
+    const jpeg = await new Promise((done) => canvas.toBlob(done, "image/jpeg", .92));
+    pages.push(new Uint8Array(await jpeg.arrayBuffer()));
+  }
+  // The smallest PDF there is: a page for each sheet, with its picture over the whole of it.
+  const out = [], at = [], enc = new TextEncoder();
+  let size = 0;
+  const put = (x) => { const b = typeof x === "string" ? enc.encode(x) : x; out.push(b); size += b.length; };
+  const obj = (...parts) => { at.push(size); put(`${at.length} 0 obj\n`); parts.forEach(put); put("\nendobj\n"); };
+  put("%PDF-1.4\n");
+  obj("<</Type/Catalog/Pages 2 0 R>>");
+  obj(`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}]>>`);
+  const draw = "q 595.28 0 0 841.89 0 0 cm /P Do Q";
+  for (const jpeg of pages) {
+    const n = at.length + 1;
+    obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</P ${n + 2} 0 R>>>>/Contents ${n + 1} 0 R>>`);
+    obj(`<</Length ${draw.length}>>stream\n${draw}\nendstream`);
+    obj(`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>stream\n`, jpeg, "\nendstream");
+  }
+  const table = size;
+  put(`xref\n0 ${at.length + 1}\n0000000000 65535 f \n${at.map((x) => String(x).padStart(10, "0") + " 00000 n \n").join("")}trailer<</Size ${at.length + 1}/Root 1 0 R>>\nstartxref\n${table}\n%%EOF`);
+  return new File(out, "my-spelling-words.pdf", { type: "application/pdf" });
+}
 ownDraw();
 // Words are measured in the sheet's own font, so measure again once it has loaded.
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(ownDraw);
