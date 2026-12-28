@@ -1,8 +1,8 @@
-# Spelling Nest
+# Spelling Robin
 
-The privacy policy and terms of use for the Spelling Nest app.
+The website of the Spelling Robin app: https://spellingrobin.co.uk
 
-- Privacy policy: https://mahmoudhanafy.github.io/spelling-nest/privacy.html
-- Terms of use: https://mahmoudhanafy.github.io/spelling-nest/terms.html
+- Privacy policy: https://spellingrobin.co.uk/privacy.html
+- Terms of use: https://spellingrobin.co.uk/terms.html
 
-Contact: spelling.nest.app@gmail.com
+Contact: hello@spellingrobin.co.uk
