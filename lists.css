@@ -5,16 +5,6 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:90px}
 
-/* Seven links need the menu button sooner than the home page's four. */
-.lists nav a[aria-current=page]{color:var(--rust)}
-/* seven links in one line: a little closer together, and never broken in two */
-.lists nav{gap:20px}.lists nav a{white-space:nowrap}
-@media(max-width:1365px){
-  .lists .burger{display:grid}
-  .lists .top nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:6px max(var(--gut),18px) 14px;background:var(--paper) url(img/paper.webp) top center/900px;border-bottom:2px solid #DCC6A2;box-shadow:0 12px 18px rgba(90,58,30,.16)}
-  .lists .top.open nav{display:flex}.lists .top nav a{font:400 24px/1.2 Hand,cursive;padding:13px 2px;text-align:left}.lists .top nav a+a{border-top:2px solid #E6D3B1}
-}
-
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:center}
 .intro h1{font-size:clamp(40px,6vw,72px)}
 .intro img{grid-area:1/2/span 3;height:200px;width:auto}

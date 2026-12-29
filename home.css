@@ -35,7 +35,19 @@ section{padding:clamp(48px,7vw,96px) max(var(--gut),calc((100vw - 1180px)/2))}
 .burger span{position:relative}.burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-8px}.burger span::after{top:8px}
 .open .burger span{background:transparent}.open .burger span::before{transform:translateY(8px) rotate(45deg)}.open .burger span::after{transform:translateY(-8px) rotate(-45deg)}
 .burger:focus-visible{outline:3px solid var(--rust);outline-offset:-3px;border-radius:10px}
-nav{display:flex;gap:20px}nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font:400 21px/1.2 Hand,cursive;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav{display:flex;gap:30px}nav a,.menu-sheets button{white-space:nowrap;color:var(--ink);text-decoration:none;font:400 21px/1.2 Hand,cursive;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+/* The pages of sheets, together under one item of the menu. */
+.menu-sheets{position:relative}.menu-sheets button{display:flex;align-items:center;gap:9px;border:0;background:none;cursor:pointer}.menu-sheets button:hover{text-decoration:underline;text-underline-offset:5px}
+.menu-sheets button::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 3px 3px 0;border-radius:2px;transform:rotate(45deg)}
+.dropped button::after{margin-top:5px;transform:rotate(-135deg)}
+.menu-sheets button:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+.menu-sheets.here button,nav a[aria-current=page]{color:var(--rust)}
+@media(min-width:1024px){
+  .menu-list{display:none;position:absolute;top:calc(100% + 2px);left:-22px;min-width:220px;padding:8px 20px;background:var(--paper) url(img/paper.webp) top center/900px;border:2px solid #C9A878;border-radius:16px;box-shadow:0 12px 22px rgba(90,58,30,.24)}
+  /* its little point, up to the words it comes from */
+  .menu-list::before{content:"";position:absolute;top:-10px;left:70px;width:16px;height:16px;background:var(--paper) url(img/paper.webp) top center/900px;border:solid #C9A878;border-width:2px 0 0 2px;border-top-left-radius:4px;transform:rotate(45deg)}
+  .dropped .menu-list{display:block}.menu-list a{display:block;text-align:left}.menu-list a+a{border-top:2px solid #E0CBA3}
+}
 
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(10px,3vw,48px);min-height:max(900px,54vw);padding-top:84px;padding-bottom:max(56px,3.6vw)}
 /* Sara's landscape, its foot melting into the page's paper. */
@@ -132,10 +144,10 @@ details p{padding-bottom:20px;max-width:40em}
 footer{background:var(--ink);color:#F8EBD6;padding:36px max(var(--gut),calc((100vw - 1180px)/2));font-size:15px}
 footer a{color:#FBD9BD;margin-right:26px;display:inline-block;padding:8px 0;overflow-wrap:anywhere}footer p+p a{margin-right:0}footer p+p{margin-top:14px;max-width:62em}
 
-@media(max-width:1365px){
+@media(max-width:1023px){
   .burger{display:grid}
   nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:6px max(var(--gut),18px) 14px;background:var(--paper) url(img/paper.webp) top center/900px;border-bottom:2px solid #DCC6A2;box-shadow:0 12px 18px rgba(90,58,30,.16)}
-  .open nav{display:flex}nav a{font:400 24px/1.2 Hand,cursive;padding:13px 2px;text-align:left}nav a+a{border-top:2px solid #E6D3B1}
+  .open nav{display:flex}nav a{font:400 24px/1.2 Hand,cursive;padding:13px 2px;text-align:left}nav a+a,.menu-list a{border-top:2px solid #E6D3B1}.menu-sheets,.menu-list{display:contents}.menu-sheets button{display:none}
 }
 @media(max-width:760px){
   .top{height:62px;gap:8px}.brand{gap:6px}.brand .face{width:34px}.brand .name{height:30px}.get img{height:36px}.sums b{font-size:46px}.sums ul{gap:14px}.sums .sign{font-size:32px;line-height:46px}
