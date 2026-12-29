@@ -42,6 +42,8 @@ nav{display:flex;gap:30px}nav a,.menu-sheets button{white-space:nowrap;color:var
 .dropped button::after{margin-top:5px;transform:rotate(-135deg)}
 .menu-sheets button:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
 .menu-sheets.here button,nav a[aria-current=page]{color:var(--rust)}
+/* five words in the menu: a little closer together on a small laptop or a wide tablet */
+@media(min-width:1024px) and (max-width:1120px){nav{gap:21px}}
 @media(min-width:1024px){
   .menu-list{display:none;position:absolute;top:calc(100% + 2px);left:-22px;min-width:220px;padding:8px 20px;background:var(--paper) url(img/paper.webp) top center/900px;border:2px solid #C9A878;border-radius:16px;box-shadow:0 12px 22px rgba(90,58,30,.24)}
   /* its little point, up to the words it comes from */

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free online spelling game for Years 1 to 6: Help Pip | Spelling Robin</title>
+<meta name="description" content="Play a free spelling game in your browser. Pip the robin has spelt ten words and some are wrong: spot the mistakes and put them right. Words for Year 1 to Year 6. No download and no sign-up.">
+<link rel="canonical" href="https://spellingrobin.co.uk/spelling-game.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spelling Robin">
+<meta property="og:url" content="https://spellingrobin.co.uk/spelling-game.html">
+<meta property="og:title" content="Help Pip: a free spelling game to play now">
+<meta property="og:description" content="Pip the robin has spelt ten words. Some are wrong. Can your child spot them? Years 1 to 6, nothing to download.">
+<meta property="og:image" content="https://spellingrobin.co.uk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pip the robin flying to a blossom tree full of nests">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="lists.css">
+</head>
+<body class="lists play">
+<span id="edge"></span>
+
+<header class="top offer">
+  <a class="brand" href="index.html"><img class="face" src="img/face.webp" alt="" width="44" height="44"><img class="name" src="img/title.webp" alt="Spelling Robin" width="790" height="174"></a>
+  <nav aria-label="Site" id="menu">
+    <a href="index.html#how">How it works</a><a href="index.html#games">Games</a><a href="spelling-game.html" aria-current="page">Try a game</a><a href="index.html#free">Free and Plus</a>
+    <div class="menu-sheets"><button type="button" id="printables" aria-expanded="false" aria-controls="sheets">Free printables</button><div class="menu-list" id="sheets"><a href="spelling-lists.html">Spelling lists</a><a href="look-cover-write-check.html">Practice sheets</a><a href="memory-sentences.html">Memory sentences</a><a href="posters.html">Posters</a></div></div>
+  </nav>
+  <a class="get" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+</header>
+
+<main>
+<div class="playing">
+<div class="about"><h1>Help Pip spell</h1>
+<p class="lead">Pip the robin has spelt ten words, and some of them are wrong. Pick your year, spot the mistakes and put them right.</p>
+<ul class="facts"><li>Ten words from the first week of your year</li><li>Every word is read aloud, so turn the sound on</li><li>Free, with nothing to download and no sign-up</li></ul>
+<p class="more">Help Pip is one of the five games in the Spelling Robin app, where every week of Years 1 to 6 has its words.</p></div>
+<div class="pframe"><iframe src="play/" title="Help Pip, a spelling game" allow="autoplay"></iframe></div>
+</div>
+
+<div class="app"><img src="img/nest-end.webp" alt="" width="720" height="470"><div><h2>Watch these words hatch</h2><p>In the Spelling Robin app every word is read aloud, with its meaning, a sentence and five games. Ten minutes a day, free to start.</p><a class="badge" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="194" height="65"></a></div></div>
+
+</main>
+
+<footer>
+  <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:hello@spellingrobin.co.uk">hello@spellingrobin.co.uk</a></p>
+  <p>Also by us: <a href="https://apps.apple.com/gb/app/id6842305976">Times Galaxy</a>, for times tables</p>
+  <p>© 2026 Sara Hassan. Spelling Robin is not affiliated with the Department for Education or the Standards and Testing Agency. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script>
+// The header keeps the page's paper behind it once the page moves.
+const head = document.querySelector(".top");
+new IntersectionObserver(([e]) => head.classList.toggle("moved", !e.isIntersecting)).observe(document.getElementById("edge"));
+// On a phone or a tablet the site's links open from the menu button.
+const burger = document.getElementById("burger");
+const menu = (open) => { head.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => menu(!head.classList.contains("open")));
+document.getElementById("menu").addEventListener("click", () => menu(false));
+document.addEventListener("click", (e) => { if (!head.contains(e.target)) menu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.classList.contains("open")) { menu(false); burger.focus(); } });
+// On a computer the four pages of sheets open from one menu item.
+const sheets = document.getElementById("printables");
+const list = (open) => { sheets.parentNode.classList.toggle("dropped", open); sheets.setAttribute("aria-expanded", open); };
+sheets.addEventListener("click", () => list(sheets.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (e) => { if (e.target !== sheets) list(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheets.getAttribute("aria-expanded") === "true") { list(false); sheets.focus(); } });
+
+</script>
+</body>
+</html>
