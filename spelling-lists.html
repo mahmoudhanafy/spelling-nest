@@ -27,7 +27,7 @@
   <a class="brand" href="index.html"><img class="face" src="img/face.webp" alt="" width="44" height="44"><img class="name" src="img/title.webp" alt="Spelling Robin" width="790" height="174"></a>
   <nav aria-label="Site" id="menu">
     <a href="index.html#how">How it works</a><a href="index.html#games">Games</a><a href="spelling-game.html">Try a game</a><a href="index.html#free">Free and Plus</a>
-    <div class="menu-sheets here"><button type="button" id="printables" aria-expanded="false" aria-controls="sheets">Free printables</button><div class="menu-list" id="sheets"><a href="spelling-lists.html" aria-current="page">Spelling lists</a><a href="look-cover-write-check.html">Practice sheets</a><a href="memory-sentences.html">Memory sentences</a><a href="posters.html">Posters</a></div></div>
+    <div class="menu-sheets here"><button type="button" id="printables" aria-expanded="false" aria-controls="sheets">Free printables</button><div class="menu-list" id="sheets"><a href="spelling-lists.html" aria-current="page">Spelling lists</a><a href="look-cover-write-check.html">Practice sheets</a><a href="memory-sentences.html">Memory sentences</a><a href="posters.html">Posters</a><a href="spelling-at-home.html">Spelling at home</a><a href="teachers.html">For teachers</a></div></div>
   </nav>
   <a class="get" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
@@ -169,7 +169,7 @@
 <footer>
   <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:hello@spellingrobin.co.uk">hello@spellingrobin.co.uk</a></p>
   <p>Also by us: <a href="https://apps.apple.com/gb/app/id6842305976">Times Galaxy</a>, for times tables</p>
-  <p>© 2026 Sara Hassan. Spelling Robin is not affiliated with the Department for Education or the Standards and Testing Agency. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+  <p>© 2026 Sara Ali. Spelling Robin is not affiliated with the Department for Education or the Standards and Testing Agency. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
 </footer>
 <script>
 // The header keeps the page's paper behind it once the page moves.
@@ -182,7 +182,7 @@ burger.addEventListener("click", () => menu(!head.classList.contains("open")));
 document.getElementById("menu").addEventListener("click", () => menu(false));
 document.addEventListener("click", (e) => { if (!head.contains(e.target)) menu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.classList.contains("open")) { menu(false); burger.focus(); } });
-// On a computer the four pages of sheets open from one menu item.
+// On a computer the pages of sheets open from one menu item.
 const sheets = document.getElementById("printables");
 const list = (open) => { sheets.parentNode.classList.toggle("dropped", open); sheets.setAttribute("aria-expanded", open); };
 sheets.addEventListener("click", () => list(sheets.getAttribute("aria-expanded") !== "true"));

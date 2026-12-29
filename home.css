@@ -168,3 +168,10 @@ footer a{color:#FBD9BD;margin-right:26px;display:inline-block;padding:8px 0;over
 @media(max-width:389px){.brand .face{display:none}}
 @media(max-width:350px){.get{display:none}.tiles{flex-wrap:wrap;width:190px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.badge,.hear img,.say-it img,.tiles button,.top::before,.get,.burger span,.burger span::before,.burger span::after{transition:none}.egg,.slots{animation:none!important}}
+
+/* Sara's story: above the last download button on the home page, and at the end of Spelling at home. */
+.story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start;margin-top:64px;max-width:900px}
+.story img{width:120px;height:auto}.story h2{font-size:38px;line-height:1.1}.story p{margin-top:12px;font-size:18px;line-height:1.55;max-width:38em}
+/* No Pip beside it on the home page: the chick in its nest comes straight after. */
+.mum{padding-bottom:clamp(20px,3vw,40px)}.mum .story{display:block;margin:0 auto;max-width:700px}
+@media(max-width:700px){.story{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:44px}.story img{width:80px}.story h2{font-size:32px}.story p{font-size:17px}}
