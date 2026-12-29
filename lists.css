@@ -18,6 +18,7 @@ html{scroll-padding-top:90px}
 .intro img{grid-area:1/2/span 3;height:200px;width:auto}
 .intro .lead{margin-top:16px;font-size:19px;max-width:36em}
 .more{margin-top:10px;color:var(--soft);max-width:38em}
+.intro .go{grid-column:1/-1}
 
 .years,.terms{display:flex;flex-wrap:wrap}
 .years{gap:8px 10px;margin-top:34px}
@@ -118,6 +119,7 @@ button.print{border:0;cursor:pointer}
   .how{grid-template-columns:minmax(0,1fr);margin-top:28px}.how h2,.choose{font-size:32px}.sheetpic{width:210px;margin:6px auto 0}.choose{margin-top:40px}
   .three{flex:1 1 100%}.three .print{flex:1;min-width:0;padding:0 4px;font-size:21px}
 }
+@media(max-width:380px){.intro .go .print{font-size:21px;padding:0 14px}}
 @media(prefers-reduced-motion:reduce){.print{transition:none}}
 /* Printed straight from the browser: white paper, no menu, no buttons. The print buttons open ready-made sheets. */
 @media print{
