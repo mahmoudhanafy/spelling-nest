@@ -1,71 +1,75 @@
-/* Spelling Robin's web pages (privacy policy, terms of use): the app's robin colours, fonts and cards
-   (the app's design system: src/theme.ts). The fonts are the app's own files, served from this site,
-   so the pages still load nothing from other sites. */
-@font-face { font-family: "Fredoka"; src: url(fonts/Fredoka_600SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url(fonts/Fredoka_700Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+/* Spelling Robin's privacy policy and terms of use, in the look of the site's other pages (home.css, lists.css):
+   the app's paper, the hand font for headings, Nunito for the text and the brown inks (Sara, 29 Dec 2026).
+   The fonts and pictures are served from this site, so the pages load nothing from other sites. */
+@font-face { font-family: "Hand"; src: url(fonts/PatrickHand_400Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url(fonts/Nunito_600SemiBold.ttf) format("truetype"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url(fonts/Nunito_800ExtraBold.ttf) format("truetype"); font-weight: 700 800; font-display: swap; }
 :root {
-  --bg: #FBF6EE;      /* belly cream */
-  --card: #FFFFFF;
-  --ink: #2E2118;     /* back brown */
-  --muted: #6B5B4E;
-  --line: #EFE5D7;
-  --soft: #F6EFE4;
-  --band: #35647F;    /* the blue-grey band */
-  --band-soft: #E3EDF2;
-  --on-band: #FFFFFF;
-  --breast: #E8622C;  /* breast orange */
- 
-  --shadow: 0 8px 20px rgba(90, 58, 30, 0.07); /* the app's card shadow */
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1E1813; --card: #2A221B; --ink: #F5EDE3; --muted: #C9B9A8; --line: #3A3028; --soft: #332A22; --band: #8DB8D2; --band-soft: #22313B; --on-band: #1E1813; --breast: #F0855A;
-    --shadow: none;
-  }
+  color-scheme: light;
+  --paper: #F8EBD6;
+  --card: #FFF9EF;
+  --ink: #4C2710;
+  --soft: #6E4B2A;
+  --rust: #A84F24;
+  --line: #DCC6A2;
+  --sky: #C9DFEB;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper) url(img/paper.webp) top center/900px;
   color: var(--ink);
   font: 600 17px/1.6 "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   counter-reset: step;
 }
-main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-header img { width: 56px; height: 56px; object-fit: contain; }
-header a { color: var(--band); font: 700 22px/1.2 "Fredoka", system-ui, sans-serif; text-decoration: none; }
-h1 { font: 700 32px/1.2 "Fredoka", system-ui, sans-serif; margin: 16px 0 4px; }
-h2 { font: 600 22px/1.3 "Fredoka", system-ui, sans-serif; margin: 32px 0 8px; }
-h3 { font: 600 18px/1.3 "Fredoka", system-ui, sans-serif; margin: 20px 0 4px; }
+main { max-width: 760px; margin: 0 auto; padding: 14px 18px 64px; }
+/* Pip's face beside the drawn name, the size of the other pages' header. */
+header { margin-bottom: 14px; }
+header a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; border-radius: 8px; }
+header img { display: block; }
+header .face { width: 44px; height: 44px; }
+header .name { width: auto; height: 42px; }
+h1, h2, h3 { font-family: "Hand", "Comic Sans MS", cursive; font-weight: 400; text-wrap: balance; }
+h1 { font-size: 52px; line-height: 1.05; margin: 16px 0 6px; }
+h2 { font-size: 29px; line-height: 1.15; margin: 32px 0 8px; }
+h3 { font-size: 23px; line-height: 1.2; margin: 20px 0 4px; }
 strong { font-weight: 800; }
-.updated { color: var(--muted); margin: 0 0 16px; }
+.updated { color: var(--soft); margin: 0 0 18px; }
 
-/* Cards, as in the app: white, round corners (28), a soft brown shadow instead of a border. */
-.card { background: var(--card); border-radius: 28px; padding: 18px 22px; margin: 14px 0; box-shadow: var(--shadow); }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 18px 22px; margin: 16px 0; }
 .card h2 { margin: 2px 0 8px; }
 .card > :last-child { margin-bottom: 4px; }
-/* The short version: the soft band blue, so it reads as the summary. */
-.card.short { background: var(--band-soft); box-shadow: none; }
+/* The short version: the site's sky blue, so it reads as the summary. */
+.card.short { background: var(--sky); border-color: #A9C6D6; }
 
-/* Numbered cards: the number in a round badge in the band blue beside the heading. On the terms
-   page it is the heading's own number (its full stop stays in the text, only not shown); on the
+/* Numbered cards: the number in a round badge beside the heading, as in the sheets page's steps. On the
+   terms page it is the heading's own number (its full stop stays in the text, only not shown); on the
    privacy page the page counts the cards. */
 .step { counter-increment: step; }
 .step h2 { display: flex; align-items: center; gap: 12px; }
-.num { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 18px; background: var(--band); color: var(--on-band); display: inline-flex; align-items: center; justify-content: center; font: 700 18px/1 "Fredoka", system-ui, sans-serif; }
+.num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: var(--rust); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font: 400 23px/1 "Hand", "Comic Sans MS", cursive; }
 .num:empty::before { content: counter(step); }
 .dot { font-size: 0; }
 
-a { color: var(--band); }
+a { color: var(--rust); overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; border-radius: 8px; }
 ul { padding-left: 22px; }
 li { margin: 4px 0; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
 th { font-weight: 800; }
 .table-wrap { overflow-x: auto; }
-footer { margin-top: 48px; color: var(--muted); font-size: 15px; }
-footer a { margin-right: 16px; }
-.links a { display: inline-block; min-height: 44px; line-height: 44px; margin-right: 20px; font-weight: 800; }
+footer { margin-top: 48px; color: var(--soft); font-size: 15px; }
+.links a { display: inline-block; min-height: 48px; line-height: 48px; margin-right: 20px; font-weight: 800; }
+@media (max-width: 760px) {
+  main { padding-top: 7px; }
+  header a { gap: 6px; }
+  header .face { width: 34px; height: 34px; }
+  header .name { height: 30px; }
+  h1 { font-size: 40px; }
+  h2 { font-size: 26px; }
+}
+@media print {
+  body { background: #FFFFFF; }
+  .card { background: none; break-inside: avoid; }
+}
