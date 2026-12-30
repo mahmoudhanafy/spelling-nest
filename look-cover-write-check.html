@@ -64,6 +64,7 @@
 <p class="count" id="own-count" role="status">Up to 36 words, 12 on each sheet. Your words stay on this device, unless you share them.</p>
 <div class="go"><button type="button" class="print" id="own-go">Print my sheet</button><button type="button" class="print" id="own-share">Share these words</button><a class="plain" href="print/look-cover-write-check-blank.pdf">or print an empty sheet</a></div>
 <div id="own-link" hidden><label for="own-url">Your link</label><input id="own-url" type="text" readonly></div>
+<div id="own-app" hidden><a class="print" id="own-open" href="#">Open in the Spelling Robin app</a><p class="count">No app yet? <a href="https://apps.apple.com/gb/app/id6836634625">Get Spelling Robin</a>, then open this link again.</p></div>
 </div>
 
 <div class="app"><img src="img/nest-end.webp" alt="" width="720" height="470"><div><h2>Watch these words hatch</h2><p>In the Spelling Robin app every word is read aloud, with its meaning, a sentence and five games. Ten minutes a day, free to start.</p><a class="badge" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="194" height="65"></a></div></div>
@@ -101,6 +102,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheets.g
 const ownLink = document.getElementById("own-link"), ownUrl = document.getElementById("own-url");
 const ownBox = document.getElementById("own-sheet"), ownWords = document.getElementById("own-words"), ownNote = document.getElementById("own-note"), ownCount = document.getElementById("own-count"), ownGo = document.getElementById("own-go");
 const SHEET = 12, MOST = 36, ROWS = 10, LONGEST = 24;
+// The same sheet prints from the page a shared list opens on (shared-list.html): there the words are
+// shown, not typed, and the two boxes are out of sight.
+const ownGot = document.getElementById("shared");
 ownCount.dataset.empty = ownCount.textContent;
 const KEPT = "Your words stay on this device, unless you share them.";
 const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -155,7 +159,7 @@ function ownSheet(words, note, page) {
 }
 // The box takes no more than MOST words: one more is not typed at all, and a longer list pasted in
 // is cut there (the line under the box says so).
-let ownLast = "", ownShared = false;
+let ownLast = "", ownShared = false, ownWeek = "";
 function ownLimit() {
   const lines = ownWords.value.split("\n");
   const count = (list) => list.filter((line) => line.trim()).length;
@@ -180,10 +184,10 @@ function ownDraw() {
   for (let i = 0; i < sheets; i++) pages.push(ownSheet(words.slice(i * each, (i + 1) * each), note, i));
   ownBox.innerHTML = pages.join("");
   const many = pages.length > 1, count = `${words.length} ${words.length === 1 ? "word" : "words"} on ${pages.length} ${many ? "sheets" : "sheet"}.`;
-  ownCount.textContent = cut ? `${MOST} words is the most you can print at once.` : words.length ? `${count} ${ownShared ? "Shared with you, ready to print." : KEPT}` : ownCount.dataset.empty;
-  ownGo.textContent = many ? "Print my sheets" : "Print my sheet";
+  ownCount.textContent = cut ? `${MOST} words is the most you can print at once.` : !words.length ? ownCount.dataset.empty : ownGot ? `A Look, Cover, Write, Check sheet: each word has room for three goes.${many ? ` ${pages.length} sheets.` : ""}` : `${count} ${ownShared ? "Shared with you, ready to print." : KEPT}`;
+  ownGo.textContent = ownGot ? (many ? "Print practice sheets" : "Print a practice sheet") : many ? "Print my sheets" : "Print my sheet";
 }
-const ownTyped = () => { ownShared = false; ownLink.hidden = true; ownDraw(); };
+const ownTyped = () => { ownShared = false; ownWeek = ""; ownLink.hidden = true; ownApp.hidden = true; ownDraw(); };
 ownWords.addEventListener("input", ownTyped);
 ownNote.addEventListener("input", ownTyped);
 ownGo.addEventListener("click", () => {
@@ -273,7 +277,8 @@ const ownCode = (s) => encodeURIComponent(s).replace(/[!'()*~.]/g, (c) => "%" + 
 const ownPlain = (s) => { try { return decodeURIComponent(s); } catch { return ""; } };
 function ownMake() {
   const note = ownNote.value.trim().replace(/\s+/g, " ");
-  return location.href.split("#")[0] + "#words=" + typed().map(ownCode).join(",") + (note ? "&week=" + ownCode(note) : "");
+  // Every shared list opens on its own page; a list that came with its school week keeps it.
+  return new URL("shared-list.html", location.href).href.split("#")[0] + "#words=" + typed().map(ownCode).join(",") + (note ? "&week=" + ownCode(note) : "") + ownWeek;
 }
 document.getElementById("own-share").addEventListener("click", async () => {
   if (!typed().length) { ownCount.textContent = "Type a word first, then share."; ownWords.focus(); return; }
@@ -292,16 +297,40 @@ document.getElementById("own-share").addEventListener("click", async () => {
     ownCount.textContent = "Copy your link below and send it.";
   }
 });
+// A shared list can go straight into the app on an iPhone or an iPad (the app's own address,
+// spello://list): the app shows the words to check and save. Its first ten: a list there holds ten.
+const ownApp = document.getElementById("own-app");
+const ownPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function ownOpen() {
-  const got = location.hash.match(/^#words=([^&]*)(?:&week=([^&]*))?/);
-  if (!got) return;
+  const got = location.hash.match(/^#words=([^&]*)(?:&week=([^&]*))?(?:&t=([1-3])&w=(\d{1,2}))?/);
   // Some apps write the commas between the words as %2C.
-  const words = (got[1].includes(",") ? got[1].split(",").map(ownPlain) : ownPlain(got[1]).split(",")).map((w) => w.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const words = !got ? [] : (got[1].includes(",") ? got[1].split(",").map(ownPlain) : ownPlain(got[1]).split(",")).map((w) => w.replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (ownGot) { ownGot.hidden = !words.length; document.getElementById("shared-none").hidden = !!words.length; }
   if (!words.length) return;
   ownWords.value = words.join("\n");
-  ownNote.value = ownPlain(got[2] || "").replace(/\s+/g, " ").slice(0, 60);
-  ownShared = true; ownLink.hidden = true;
+  ownNote.value = ownPlain(got[2] || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  ownShared = true; ownLink.hidden = true; ownWeek = got[3] ? `&t=${got[3]}&w=${got[4]}` : "";
+  document.getElementById("own-open").href = "spello://list?words=" + words.map(encodeURIComponent).join(",") + (ownNote.value ? "&name=" + encodeURIComponent(ownNote.value) : "") + (got[3] ? `&term=${got[3]}&week=${got[4]}` : "");
+  ownApp.hidden = !ownPhone;
   ownDraw();
+  if (ownGot) {
+    // The list's own page: its name (when it has one), how many words, and the words themselves.
+    const shown = typed(), name = ownNote.value;
+    const title = document.getElementById("shared-name"), list = document.getElementById("shared-words");
+    title.textContent = name || "Spelling words";
+    title.classList.toggle("long", name.length > 18);
+    document.getElementById("shared-count").textContent = `${shown.length} spelling ${shown.length === 1 ? "word" : "words"} to learn.`;
+    list.innerHTML = shown.map((w) => `<li>${xml(w)}</li>`).join("");
+    // Two columns, unless a word is too long for half the card: then one, so no word is broken.
+    const fit = () => { list.classList.remove("one"); const line = Math.min(...[...list.children].map((li) => li.offsetHeight)); list.classList.toggle("one", [...list.children].some((li) => li.offsetHeight > line * 1.4)); };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener("resize", fit);
+    document.getElementById("shared-ten").hidden = shown.length <= 10;
+    document.getElementById("shared-change").href = "look-cover-write-check.html" + location.hash.replace(/&t=[1-3]&w=\d{1,2}$/, "");
+    document.title = (name ? name + ": spelling words" : "Spelling words") + " shared with you | Spelling Robin";
+    return;
+  }
   // Down to the box, and once more when the page's fonts and pictures have settled, unless the visitor
   // has started to move the page.
   let still = true;

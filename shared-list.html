@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelling words shared with you | Spelling Robin</title>
+<meta name="description" content="A spelling list shared with you: open it in the Spelling Robin app, or print it as a Look, Cover, Write, Check sheet. Free.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://spellingrobin.co.uk/shared-list.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spelling Robin">
+<meta property="og:url" content="https://spellingrobin.co.uk/shared-list.html">
+<meta property="og:title" content="Spelling words shared with you">
+<meta property="og:description" content="Open them in the Spelling Robin app, or print a practice sheet. Free.">
+<meta property="og:image" content="https://spellingrobin.co.uk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pip the robin flying to a blossom tree full of nests">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="lists.css">
+<style>@page{size:A4;margin:0}</style>
+</head>
+<body class="lists lcwc">
+<span id="edge"></span>
+
+<header class="top offer">
+  <a class="brand" href="index.html"><img class="face" src="img/face.webp" alt="" width="44" height="44"><img class="name" src="img/title.webp" alt="Spelling Robin" width="790" height="174"></a>
+  <nav aria-label="Site" id="menu">
+    <a href="index.html#how">How it works</a><a href="index.html#games">Games</a><a href="spelling-game.html">Try a game</a><a href="index.html#free">Free and Plus</a>
+    <div class="menu-sheets here"><button type="button" id="printables" aria-expanded="false" aria-controls="sheets">Free printables</button><div class="menu-list" id="sheets"><a href="spelling-lists.html">Spelling lists</a><a href="look-cover-write-check.html">Practice sheets</a><a href="memory-sentences.html">Memory sentences</a><a href="posters.html">Posters</a><a href="spelling-at-home.html">Spelling at home</a><a href="teachers.html">For teachers</a></div></div>
+  </nav>
+  <a class="get" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+</header>
+
+<main>
+<div class="got" id="shared">
+<div class="gothead"><div><p class="tag">Shared with you</p><h1 id="shared-name">Spelling words</h1><p class="more" id="shared-count"></p></div><img src="img/pip-stand.webp" alt="Pip the robin" width="255" height="255"></div>
+<ol class="words" id="shared-words"></ol>
+<div id="own-app" hidden><a class="print" id="own-open" href="#">Open in the Spelling Robin app</a><p class="count">No app yet? <a href="https://apps.apple.com/gb/app/id6836634625">Get Spelling Robin</a>, then open this link again.<span id="shared-ten" hidden> A list in the app holds 10 words, so it takes the first 10.</span></p></div>
+<div class="go"><button type="button" class="print" id="own-go">Print a practice sheet</button><button type="button" class="print soft" id="own-share">Share these words</button></div>
+<p class="count" id="own-count" role="status"></p>
+<div class="own" id="own-link" hidden><label for="own-url">Your link</label><input id="own-url" type="text" readonly></div>
+<p class="more"><a id="shared-change" href="look-cover-write-check.html#your-words">Change these words</a> before you print.</p>
+<input id="own-note" type="hidden"><textarea id="own-words" hidden aria-hidden="true" tabindex="-1"></textarea>
+</div>
+<div class="got" id="shared-none" hidden>
+<div class="gothead"><div><h1>No words in this link</h1></div><img src="img/pip-stand.webp" alt="Pip the robin" width="255" height="255"></div>
+<p class="lead">The link may have been cut short on its way. Ask for it again, or make a sheet with your own words.</p>
+<div class="go"><a class="print" href="look-cover-write-check.html#your-words">Make a sheet with your own words</a></div>
+</div>
+
+<div class="app"><img src="img/nest-end.webp" alt="" width="720" height="470"><div><h2>Watch these words hatch</h2><p>In the Spelling Robin app every word is read aloud, with its meaning, a sentence and five games. Ten minutes a day, free to start.</p><a class="badge" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="194" height="65"></a></div></div>
+
+</main>
+
+<footer>
+  <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:hello@spellingrobin.co.uk">hello@spellingrobin.co.uk</a></p>
+  <p>Also by us: <a href="https://apps.apple.com/gb/app/id6842305976">Times Galaxy</a>, for times tables</p>
+  <p>© 2026 Sara Ali. Spelling Robin is not affiliated with the Department for Education or the Standards and Testing Agency. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<div class="ownprint" id="own-sheet" aria-hidden="true"></div>
+<script>
+// The header keeps the page's paper behind it once the page moves.
+const head = document.querySelector(".top");
+new IntersectionObserver(([e]) => head.classList.toggle("moved", !e.isIntersecting)).observe(document.getElementById("edge"));
+// On a phone or a tablet the site's links open from the menu button.
+const burger = document.getElementById("burger");
+const menu = (open) => { head.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => menu(!head.classList.contains("open")));
+document.getElementById("menu").addEventListener("click", () => menu(false));
+document.addEventListener("click", (e) => { if (!head.contains(e.target)) menu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.classList.contains("open")) { menu(false); burger.focus(); } });
+// On a computer the pages of sheets open from one menu item.
+const sheets = document.getElementById("printables");
+const list = (open) => { sheets.parentNode.classList.toggle("dropped", open); sheets.setAttribute("aria-expanded", open); };
+sheets.addEventListener("click", () => list(sheets.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (e) => { if (e.target !== sheets) list(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheets.getAttribute("aria-expanded") === "true") { list(false); sheets.focus(); } });
+// A Look, Cover, Write, Check sheet with the visitor's own words, drawn here as ONE picture (an A4
+// page measured in millimetres) so that it prints the same in every browser, whatever margins the
+// browser adds. It follows the empty sheet that lcwc.py prints (look-cover-write-check-blank.pdf):
+// same places, sizes and colours. Nothing typed leaves this page, unless
+// the visitor shares it (see the end).
+const ownLink = document.getElementById("own-link"), ownUrl = document.getElementById("own-url");
+const ownBox = document.getElementById("own-sheet"), ownWords = document.getElementById("own-words"), ownNote = document.getElementById("own-note"), ownCount = document.getElementById("own-count"), ownGo = document.getElementById("own-go");
+const SHEET = 12, MOST = 36, ROWS = 10, LONGEST = 24;
+// The same sheet prints from the page a shared list opens on (shared-list.html): there the words are
+// shown, not typed, and the two boxes are out of sight.
+const ownGot = document.getElementById("shared");
+ownCount.dataset.empty = ownCount.textContent;
+const KEPT = "Your words stay on this device, unless you share them.";
+const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const typed = () => ownWords.value.split("\n").map((s) => s.trim().replace(/\s+/g, " ").slice(0, LONGEST)).filter(Boolean);
+// How wide a word is, for each millimetre of its size.
+const pen = document.createElement("canvas").getContext("2d");
+const wide = (s) => { pen.font = "600 100px Nunito, sans-serif"; return pen.measureText(s).width / 100; };
+function ownSheet(words, note, page) {
+  const C = "#A84F24", INK = "#4C2710", SOFT = "#6E4B2A", GREY = "#5E4B38", LINE = "#D8C8AC", CREAM = "#FBF3E4", RUST = "#C4622F";
+  const HAND = 'font-family="HandPrint,Hand,cursive" font-weight="400"', NUN = 'font-family="Nunito,sans-serif" font-weight="600"';
+  const t = (x, y, size, fill, font, s, more = "") => `<text x="${x}" y="${y.toFixed(2)}" font-size="${size}" fill="${fill}" ${font}${more}>${s}</text>`;
+  const line = (x1, y1, x2, y2, stroke, w, more = "") => `<line x1="${x1}" y1="${y1.toFixed(2)}" x2="${x2}" y2="${y2.toFixed(2)}" stroke="${stroke}" stroke-width="${w}"${more}/>`;
+  // The table: a head row, then a row a word (ten at least, so short lists leave room to add more by hand).
+  const n = Math.max(ROWS, words.length), top = 87.15, bottom = 272.9, head = 11, first = top + 0.4 + head, row = (bottom - 0.4 - first) / n;
+  const cols = [12.4, 63.05, 103.57, 144.08, 184.6, 197.6], room = 45;
+  // One size for every word: 17pt (6 mm), smaller when the longest would not fit its box.
+  const widest = Math.max(0, ...words.map(wide)), size = widest * 6 > room ? Math.max(3.2, room / widest) : 6;
+  const STEPS = [["1 Look", "Look at the word. Say it out", "loud."], ["2 Cover", "Fold the paper back on the", "dotted line."], ["3 Write", "Write the word from", "memory."], ["4 Check", "Open the fold. Tick it, or", "put it right."]];
+  // The picture is a little wider for its height than an A4 page: Safari adds its own margins and a line
+  // of its own at the foot, and at the page's exact shape the last line fell onto a second sheet.
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 0 220 292">`;
+  // Top: Pip's face beside the drawn name, the title, the code and Pip over the orange line.
+  s += `<image href="img/face.webp" x="12" y="11.85" width="9.86" height="9.86"/><image href="img/title.webp" x="24.4" y="12.78" width="36.32" height="8"/>` + t(12, 31.23, 10.23, INK, HAND, "My spelling words");
+  s += t(145.5, 23.71, 4.59, SOFT, HAND, `<tspan fill="${C}">Scan</tspan> to get`, ' text-anchor="end"') + t(145.5, 28.85, 4.59, SOFT, HAND, "the app", ' text-anchor="end"');
+  s += `<svg x="148" y="15.6" width="18" height="18" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#A84F24" d="M0 0h7v1h-7zM15 0h2v1h-2zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM17 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h5v1h-5zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h4v1h-4zM13 4h3v1h-3zM17 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h5v1h-5zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h4v1h-4zM13 7h1v1h-1zM15 7h1v1h-1zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h2v1h-2zM14 8h2v1h-2zM17 8h3v1h-3zM22 8h5v1h-5zM0 9h2v1h-2zM3 9h1v1h-1zM8 9h1v1h-1zM11 9h2v1h-2zM15 9h10v1h-10zM28 9h1v1h-1zM1 10h2v1h-2zM4 10h3v1h-3zM8 10h2v1h-2zM12 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h2v1h-2zM8 11h3v1h-3zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h2v1h-2zM16 12h2v1h-2zM19 12h1v1h-1zM25 12h2v1h-2zM1 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM13 13h3v1h-3zM19 13h6v1h-6zM28 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM8 14h2v1h-2zM13 14h4v1h-4zM21 14h6v1h-6zM1 15h1v1h-1zM3 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h1v1h-1zM23 15h2v1h-2zM27 15h1v1h-1zM1 16h1v1h-1zM5 16h2v1h-2zM8 16h2v1h-2zM12 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM25 16h2v1h-2zM0 17h3v1h-3zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h3v1h-3zM15 17h10v1h-10zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM5 18h3v1h-3zM9 18h4v1h-4zM17 18h2v1h-2zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h4v1h-4zM10 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h9v1h-9zM16 20h1v1h-1zM18 20h7v1h-7zM26 20h3v1h-3zM8 21h2v1h-2zM11 21h1v1h-1zM13 21h3v1h-3zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM9 22h3v1h-3zM13 22h5v1h-5zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h4v1h-4zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM11 24h1v1h-1zM14 24h2v1h-2zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM15 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM25 25h2v1h-2zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h5v1h-5zM14 26h1v1h-1zM18 26h1v1h-1zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h2v1h-2zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM13 28h2v1h-2zM16 28h1v1h-1zM18 28h2v1h-2zM22 28h1v1h-1zM24 28h3v1h-3z"/></svg>`;
+  s += `<image href="img/pip-stand.webp" x="171" y="7.6" width="27" height="27"/><rect x="12" y="35.2" width="186" height="0.8" fill="${C}"/>`;
+  s += t(12, 45.91, 7.41, C, HAND, "Look, Cover, Write, Check");
+  s += `<text x="12" y="51.88" font-size="4.59" fill="${SOFT}" ${HAND}>This week:<tspan dx="1.5" font-size="3.7" fill="${GREY}" ${NUN}>${xml(note)}</tspan></text>`;
+  if (!note) s += line(30.2, 51.9, 198, 51.9, INK, 0.4);
+  s += t(12, 59.94, 4.59, SOFT, HAND, "Name") + line(12, 61.96, 123.25, 61.96, INK, 0.4) + t(131.25, 59.94, 4.59, SOFT, HAND, "Date") + line(131.25, 61.96, 198, 61.96, INK, 0.4);
+  STEPS.forEach(([a, b, c], i) => {
+    const x = 12 + i * 47.125, y = 65.65;
+    s += `<rect x="${x + 0.2}" y="${y + 0.2}" width="44.225" height="17.6" rx="3" fill="${CREAM}" stroke="${LINE}" stroke-width="0.4"/>`;
+    s += t(x + 3.2, y + 7, 5.47, C, HAND, a) + t(x + 3.2, y + 10.91, 3.03, GREY, NUN, b) + t(x + 3.2, y + 14.7, 3.03, GREY, NUN, c);
+  });
+  s += `<clipPath id="own-edge-${page}"><rect x="12.2" y="${top + 0.2}" width="185.6" height="${(bottom - top - 0.4).toFixed(2)}" rx="3"/></clipPath>`;
+  s += `<rect x="12" y="${top}" width="186" height="${head + 0.4}" fill="${CREAM}" clip-path="url(#own-edge-${page})"/>`;
+  for (let i = 0; i < n; i++) s += line(12.4, first + i * row + 0.2, 197.6, first + i * row + 0.2, LINE, 0.4);
+  for (let i = 1; i < 5; i++) s += line(cols[i] + 0.2, top, cols[i] + 0.2, bottom, LINE, 0.4);
+  s += line(cols[1] + 0.2, first, cols[1] + 0.2, bottom - 0.4, C, 0.42, ' stroke-dasharray="1.2 1.2"');
+  s += `<rect x="12.2" y="${top + 0.2}" width="185.6" height="${(bottom - top - 0.4).toFixed(2)}" rx="3" fill="none" stroke="${LINE}" stroke-width="0.4"/>`;
+  ["Look", "Write", "Write again", "One more time"].forEach((h, i) => { s += t(cols[i] + (i ? 3.2 : 2.8), top + 0.4 + 7.5, 5.47, C, HAND, h); });
+  s += t((cols[4] + 0.4 + cols[5]) / 2, top + 0.4 + 7.5, 5.47, C, HAND, "✓", ' text-anchor="middle"');
+  words.forEach((w, i) => {
+    const squeeze = wide(w) * size > room ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : "";
+    s += t(15.2, first + i * row + 0.4 + (row - 0.4) / 2 + 0.329 * size, size.toFixed(2), INK, NUN, xml(w), squeeze);
+  });
+  s += t(12, 277.81, 4.06, C, HAND, "Fold back on the dotted line to cover the words.");
+  s += t(12, 284.22, 4.23, SOFT, HAND, "Hear every word and play its games in the Spelling Robin app") + t(198, 284.22, 4.23, RUST, HAND, "spellingrobin.co.uk", ' text-anchor="end"');
+  s += t(105, 289.55, 2.61, SOFT, NUN, "© 2026 Spelling Robin. Free to print for home and classroom use. Not for resale or republishing.", ' text-anchor="middle"');
+  return s + "</svg>";
+}
+// The box takes no more than MOST words: one more is not typed at all, and a longer list pasted in
+// is cut there (the line under the box says so).
+let ownLast = "", ownShared = false, ownWeek = "";
+function ownLimit() {
+  const lines = ownWords.value.split("\n");
+  const count = (list) => list.filter((line) => line.trim()).length;
+  let n = 0;
+  const over = lines.findIndex((line) => line.trim() && ++n > MOST);
+  if (over >= 0) {
+    const full = count(lines) === MOST + 1 && count(ownLast.split("\n")) === MOST;
+    const at = ownWords.selectionStart - (ownWords.value.length - ownLast.length);
+    ownWords.value = full ? ownLast : lines.slice(0, over).join("\n");
+    if (full) ownWords.setSelectionRange(Math.max(0, at), Math.max(0, at));
+  }
+  ownLast = ownWords.value;
+  return over >= 0;
+}
+// The sheets are always ready behind the page, so the browser's own Print prints them too. More
+// than 12 words go on to another sheet, as in the app.
+function ownDraw() {
+  ownReady = null;
+  const cut = ownLimit(), words = typed(), note = ownNote.value.trim().replace(/\s+/g, " "), pages = [];
+  // Shared out evenly (20 words are 10 and 10), so no sheet is left with one word.
+  const sheets = Math.max(1, Math.ceil(words.length / SHEET)), each = Math.ceil(words.length / sheets);
+  for (let i = 0; i < sheets; i++) pages.push(ownSheet(words.slice(i * each, (i + 1) * each), note, i));
+  ownBox.innerHTML = pages.join("");
+  const many = pages.length > 1, count = `${words.length} ${words.length === 1 ? "word" : "words"} on ${pages.length} ${many ? "sheets" : "sheet"}.`;
+  ownCount.textContent = cut ? `${MOST} words is the most you can print at once.` : !words.length ? ownCount.dataset.empty : ownGot ? `A Look, Cover, Write, Check sheet: each word has room for three goes.${many ? ` ${pages.length} sheets.` : ""}` : `${count} ${ownShared ? "Shared with you, ready to print." : KEPT}`;
+  ownGo.textContent = ownGot ? (many ? "Print practice sheets" : "Print a practice sheet") : many ? "Print my sheets" : "Print my sheet";
+}
+const ownTyped = () => { ownShared = false; ownWeek = ""; ownLink.hidden = true; ownApp.hidden = true; ownDraw(); };
+ownWords.addEventListener("input", ownTyped);
+ownNote.addEventListener("input", ownTyped);
+ownGo.addEventListener("click", () => {
+  if (!typed().length) { ownCount.textContent = "Type a word first, then print."; ownWords.focus(); return; }
+  if (ownReady) { ownSend(ownReady); return; }
+  if (ownBusy) return;
+  ownBusy = true;
+  ownDraw();
+  // A browser that puts in a print of its own (Chrome on an iPhone) sends no event, but it does print.
+  ownPrinted = !/\[native code\]/.test(Function.prototype.toString.call(window.print));
+  const asked = performance.now();
+  window.print();
+  // Inside another app (Instagram, Facebook, Google) the page's print does nothing at all, and no
+  // print event comes. Safari's own comes a moment late, so wait for it before doing anything else.
+  const look = () => {
+    if (ownPrinted) { ownBusy = false; return; }
+    if (performance.now() - asked < 1200) { setTimeout(look, 60); return; }
+    ownPdf().then((file) => { ownBusy = false; ownSend(file); }, () => { ownBusy = false; ownCount.textContent = NO_PRINT; });
+  };
+  look();
+});
+// There the sheets are made into a PDF on the device and handed to the phone's own share window,
+// which has Print and Save to Files in it.
+const NO_PRINT = "Printing doesn't work inside this app. Open this page in Safari or Chrome to print.";
+let ownPrinted = false, ownBusy = false, ownReady = null, ownParts = null;
+addEventListener("beforeprint", () => { ownPrinted = true; });
+async function ownSend(file) {
+  if (!navigator.canShare || !navigator.canShare({ files: [file] })) { ownCount.textContent = NO_PRINT; return; }
+  try {
+    await navigator.share({ files: [file] });
+    ownReady = null;
+  } catch (e) {
+    // Closed by the visitor: nothing to say. Too long since the tap: the next tap opens it at once.
+    if (e.name === "AbortError" || e.name === "InvalidStateError") ownReady = null;
+    else if (e.name === "NotAllowedError" && !ownReady) { ownReady = file; ownCount.textContent = "Your sheet is ready. Tap the button once more to print."; }
+    else { ownReady = null; ownCount.textContent = NO_PRINT; }
+  }
+}
+// A picture knows nothing of the page's files, so its drawings and its two fonts are put inside it.
+const ownData = async (url) => {
+  const got = await fetch(url);
+  if (!got.ok) throw new Error(url);
+  const blob = await got.blob();
+  return new Promise((done, bad) => { const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob); });
+};
+async function ownPdf() {
+  ownParts ||= Promise.all(["img/face.webp", "img/title.webp", "img/pip-stand.webp", "fonts/PatrickHand-print.ttf", "fonts/Nunito_600SemiBold.ttf"].map(ownData));
+  ownParts.catch(() => { ownParts = null; });
+  const [face, title, pip, hand, nunito] = await ownParts;
+  const W = 1654, H = 2339, canvas = document.createElement("canvas"), g = canvas.getContext("2d"), pages = [];
+  canvas.width = W; canvas.height = H;
+  for (const sheet of ownBox.children) {
+    const svg = new XMLSerializer().serializeToString(sheet).replace("img/face.webp", face).replace("img/title.webp", title).replace("img/pip-stand.webp", pip)
+      .replace('viewBox="-5 0 220 292">', `viewBox="0 0 210 297" width="${W}" height="${H}"><style>@font-face{font-family:HandPrint;src:url(${hand})}@font-face{font-family:Nunito;src:url(${nunito})}</style><rect width="210" height="297" fill="#fff"/>`);
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await img.decode();
+    // Safari's first drawing can come before the picture's own fonts and drawings are ready.
+    g.drawImage(img, 0, 0);
+    await new Promise((done) => setTimeout(done, 150));
+    g.drawImage(img, 0, 0);
+    const jpeg = await new Promise((done) => canvas.toBlob(done, "image/jpeg", .92));
+    pages.push(new Uint8Array(await jpeg.arrayBuffer()));
+  }
+  // The smallest PDF there is: a page for each sheet, with its picture over the whole of it.
+  const out = [], at = [], enc = new TextEncoder();
+  let size = 0;
+  const put = (x) => { const b = typeof x === "string" ? enc.encode(x) : x; out.push(b); size += b.length; };
+  const obj = (...parts) => { at.push(size); put(`${at.length} 0 obj\n`); parts.forEach(put); put("\nendobj\n"); };
+  put("%PDF-1.4\n");
+  obj("<</Type/Catalog/Pages 2 0 R>>");
+  obj(`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}]>>`);
+  const draw = "q 595.28 0 0 841.89 0 0 cm /P Do Q";
+  for (const jpeg of pages) {
+    const n = at.length + 1;
+    obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</P ${n + 2} 0 R>>>>/Contents ${n + 1} 0 R>>`);
+    obj(`<</Length ${draw.length}>>stream\n${draw}\nendstream`);
+    obj(`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>stream\n`, jpeg, "\nendstream");
+  }
+  const table = size;
+  put(`xref\n0 ${at.length + 1}\n0000000000 65535 f \n${at.map((x) => String(x).padStart(10, "0") + " 00000 n \n").join("")}trailer<</Size ${at.length + 1}/Root 1 0 R>>\nstartxref\n${table}\n%%EOF`);
+  return new File(out, "my-spelling-words.pdf", { type: "application/pdf" });
+}
+// One visitor types the words and shares a link; everyone who opens it finds them in the box, ready to
+// print. The words travel in the link itself, after the #, a part no browser sends to a website.
+const ownCode = (s) => encodeURIComponent(s).replace(/[!'()*~.]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+const ownPlain = (s) => { try { return decodeURIComponent(s); } catch { return ""; } };
+function ownMake() {
+  const note = ownNote.value.trim().replace(/\s+/g, " ");
+  // Every shared list opens on its own page; a list that came with its school week keeps it.
+  return new URL("shared-list.html", location.href).href.split("#")[0] + "#words=" + typed().map(ownCode).join(",") + (note ? "&week=" + ownCode(note) : "") + ownWeek;
+}
+document.getElementById("own-share").addEventListener("click", async () => {
+  if (!typed().length) { ownCount.textContent = "Type a word first, then share."; ownWords.focus(); return; }
+  const url = ownMake();
+  // A phone or a tablet has a share window of its own; a computer copies the link.
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: "Our spelling words", url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    ownCount.textContent = "Link copied. Everyone who opens it can print this sheet.";
+  } catch {
+    // Neither works here (some apps' own browsers): show the link to copy by hand.
+    ownLink.hidden = false; ownUrl.value = url; ownUrl.focus(); ownUrl.select();
+    ownCount.textContent = "Copy your link below and send it.";
+  }
+});
+// A shared list can go straight into the app on an iPhone or an iPad (the app's own address,
+// spello://list): the app shows the words to check and save. Its first ten: a list there holds ten.
+const ownApp = document.getElementById("own-app");
+const ownPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function ownOpen() {
+  const got = location.hash.match(/^#words=([^&]*)(?:&week=([^&]*))?(?:&t=([1-3])&w=(\d{1,2}))?/);
+  // Some apps write the commas between the words as %2C.
+  const words = !got ? [] : (got[1].includes(",") ? got[1].split(",").map(ownPlain) : ownPlain(got[1]).split(",")).map((w) => w.replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (ownGot) { ownGot.hidden = !words.length; document.getElementById("shared-none").hidden = !!words.length; }
+  if (!words.length) return;
+  ownWords.value = words.join("\n");
+  ownNote.value = ownPlain(got[2] || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  ownShared = true; ownLink.hidden = true; ownWeek = got[3] ? `&t=${got[3]}&w=${got[4]}` : "";
+  document.getElementById("own-open").href = "spello://list?words=" + words.map(encodeURIComponent).join(",") + (ownNote.value ? "&name=" + encodeURIComponent(ownNote.value) : "") + (got[3] ? `&term=${got[3]}&week=${got[4]}` : "");
+  ownApp.hidden = !ownPhone;
+  ownDraw();
+  if (ownGot) {
+    // The list's own page: its name (when it has one), how many words, and the words themselves.
+    const shown = typed(), name = ownNote.value;
+    const title = document.getElementById("shared-name"), list = document.getElementById("shared-words");
+    title.textContent = name || "Spelling words";
+    title.classList.toggle("long", name.length > 18);
+    document.getElementById("shared-count").textContent = `${shown.length} spelling ${shown.length === 1 ? "word" : "words"} to learn.`;
+    list.innerHTML = shown.map((w) => `<li>${xml(w)}</li>`).join("");
+    // Two columns, unless a word is too long for half the card: then one, so no word is broken.
+    const fit = () => { list.classList.remove("one"); const line = Math.min(...[...list.children].map((li) => li.offsetHeight)); list.classList.toggle("one", [...list.children].some((li) => li.offsetHeight > line * 1.4)); };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener("resize", fit);
+    document.getElementById("shared-ten").hidden = shown.length <= 10;
+    document.getElementById("shared-change").href = "look-cover-write-check.html" + location.hash.replace(/&t=[1-3]&w=\d{1,2}$/, "");
+    document.title = (name ? name + ": spelling words" : "Spelling words") + " shared with you | Spelling Robin";
+    return;
+  }
+  // Down to the box, and once more when the page's fonts and pictures have settled, unless the visitor
+  // has started to move the page.
+  let still = true;
+  for (const e of ["touchstart", "wheel", "keydown", "pointerdown"]) addEventListener(e, () => { still = false; }, { once: true, passive: true });
+  const down = () => { if (still) document.getElementById("your-words").scrollIntoView({ behavior: "instant" }); };
+  down();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(down));
+  if (document.readyState !== "complete") addEventListener("load", down, { once: true });
+}
+addEventListener("hashchange", ownOpen);
+ownDraw();
+ownOpen();
+// Words are measured in the sheet's own font, so measure again once it has loaded.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ownDraw);
+
+</script>
+</body>
+</html>
