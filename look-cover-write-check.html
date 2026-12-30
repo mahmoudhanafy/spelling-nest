@@ -55,14 +55,15 @@
 <div class="bar yr"><h3>Year 6</h3><div class="three"><a class="print" href="print/year-6-autumn-look-cover-write-check.pdf"><span class="vh">Print Year 6, </span>Autumn<span class="vh"> term sheets</span></a><a class="print" href="print/year-6-spring-look-cover-write-check.pdf"><span class="vh">Print Year 6, </span>Spring<span class="vh"> term sheets</span></a><a class="print" href="print/year-6-summer-look-cover-write-check.pdf"><span class="vh">Print Year 6, </span>Summer<span class="vh"> term sheets</span></a></div></div>
 
 <h2 class="choose" id="your-words">Make a sheet with your own words</h2>
-<p class="more">Type your words, one on each line. Then print.</p>
+<p class="more">Type your words, one on each line. Then print. Or share them: everyone who opens your link can print the same sheet.</p>
 <div class="own">
 <label for="own-note">This week (if you like)</label>
 <input id="own-note" type="text" maxlength="60" autocomplete="off" placeholder="Class 3B, tricky words">
 <label for="own-words">Your words</label>
 <textarea id="own-words" rows="12" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="true" placeholder="because&#10;friend&#10;people"></textarea>
-<p class="count" id="own-count" role="status">Up to 36 words, 12 on each sheet. Your words stay on this device.</p>
-<div class="go"><button type="button" class="print" id="own-go">Print my sheet</button><a class="plain" href="print/look-cover-write-check-blank.pdf">or print an empty sheet</a></div>
+<p class="count" id="own-count" role="status">Up to 36 words, 12 on each sheet. Your words stay on this device, unless you share them.</p>
+<div class="go"><button type="button" class="print" id="own-go">Print my sheet</button><button type="button" class="print" id="own-share">Share these words</button><a class="plain" href="print/look-cover-write-check-blank.pdf">or print an empty sheet</a></div>
+<div id="own-link" hidden><label for="own-url">Your link</label><input id="own-url" type="text" readonly></div>
 </div>
 
 <div class="app"><img src="img/nest-end.webp" alt="" width="720" height="470"><div><h2>Watch these words hatch</h2><p>In the Spelling Robin app every word is read aloud, with its meaning, a sentence and five games. Ten minutes a day, free to start.</p><a class="badge" href="https://apps.apple.com/gb/app/id6836634625"><img src="img/app-store.svg" alt="Download on the App Store" width="194" height="65"></a></div></div>
@@ -95,11 +96,13 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheets.g
 // A Look, Cover, Write, Check sheet with the visitor's own words, drawn here as ONE picture (an A4
 // page measured in millimetres) so that it prints the same in every browser, whatever margins the
 // browser adds. It follows the empty sheet that lcwc.py prints (look-cover-write-check-blank.pdf):
-// same places, sizes and colours. Nothing typed leaves this page.
+// same places, sizes and colours. Nothing typed leaves this page, unless
+// the visitor shares it (see the end).
+const ownLink = document.getElementById("own-link"), ownUrl = document.getElementById("own-url");
 const ownBox = document.getElementById("own-sheet"), ownWords = document.getElementById("own-words"), ownNote = document.getElementById("own-note"), ownCount = document.getElementById("own-count"), ownGo = document.getElementById("own-go");
 const SHEET = 12, MOST = 36, ROWS = 10, LONGEST = 24;
 ownCount.dataset.empty = ownCount.textContent;
-const KEPT = "Your words stay on this device.";
+const KEPT = "Your words stay on this device, unless you share them.";
 const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const typed = () => ownWords.value.split("\n").map((s) => s.trim().replace(/\s+/g, " ").slice(0, LONGEST)).filter(Boolean);
 // How wide a word is, for each millimetre of its size.
@@ -152,7 +155,7 @@ function ownSheet(words, note, page) {
 }
 // The box takes no more than MOST words: one more is not typed at all, and a longer list pasted in
 // is cut there (the line under the box says so).
-let ownLast = "";
+let ownLast = "", ownShared = false;
 function ownLimit() {
   const lines = ownWords.value.split("\n");
   const count = (list) => list.filter((line) => line.trim()).length;
@@ -177,11 +180,12 @@ function ownDraw() {
   for (let i = 0; i < sheets; i++) pages.push(ownSheet(words.slice(i * each, (i + 1) * each), note, i));
   ownBox.innerHTML = pages.join("");
   const many = pages.length > 1, count = `${words.length} ${words.length === 1 ? "word" : "words"} on ${pages.length} ${many ? "sheets" : "sheet"}.`;
-  ownCount.textContent = cut ? `${MOST} words is the most you can print at once.` : words.length ? `${count} ${KEPT}` : ownCount.dataset.empty;
+  ownCount.textContent = cut ? `${MOST} words is the most you can print at once.` : words.length ? `${count} ${ownShared ? "Shared with you, ready to print." : KEPT}` : ownCount.dataset.empty;
   ownGo.textContent = many ? "Print my sheets" : "Print my sheet";
 }
-ownWords.addEventListener("input", ownDraw);
-ownNote.addEventListener("input", ownDraw);
+const ownTyped = () => { ownShared = false; ownLink.hidden = true; ownDraw(); };
+ownWords.addEventListener("input", ownTyped);
+ownNote.addEventListener("input", ownTyped);
 ownGo.addEventListener("click", () => {
   if (!typed().length) { ownCount.textContent = "Type a word first, then print."; ownWords.focus(); return; }
   if (ownReady) { ownSend(ownReady); return; }
@@ -263,7 +267,53 @@ async function ownPdf() {
   put(`xref\n0 ${at.length + 1}\n0000000000 65535 f \n${at.map((x) => String(x).padStart(10, "0") + " 00000 n \n").join("")}trailer<</Size ${at.length + 1}/Root 1 0 R>>\nstartxref\n${table}\n%%EOF`);
   return new File(out, "my-spelling-words.pdf", { type: "application/pdf" });
 }
+// One visitor types the words and shares a link; everyone who opens it finds them in the box, ready to
+// print. The words travel in the link itself, after the #, a part no browser sends to a website.
+const ownCode = (s) => encodeURIComponent(s).replace(/[!'()*~.]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+const ownPlain = (s) => { try { return decodeURIComponent(s); } catch { return ""; } };
+function ownMake() {
+  const note = ownNote.value.trim().replace(/\s+/g, " ");
+  return location.href.split("#")[0] + "#words=" + typed().map(ownCode).join(",") + (note ? "&week=" + ownCode(note) : "");
+}
+document.getElementById("own-share").addEventListener("click", async () => {
+  if (!typed().length) { ownCount.textContent = "Type a word first, then share."; ownWords.focus(); return; }
+  const url = ownMake();
+  // A phone or a tablet has a share window of its own; a computer copies the link.
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: "Our spelling words", url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    ownCount.textContent = "Link copied. Everyone who opens it can print this sheet.";
+  } catch {
+    // Neither works here (some apps' own browsers): show the link to copy by hand.
+    ownLink.hidden = false; ownUrl.value = url; ownUrl.focus(); ownUrl.select();
+    ownCount.textContent = "Copy your link below and send it.";
+  }
+});
+function ownOpen() {
+  const got = location.hash.match(/^#words=([^&]*)(?:&week=([^&]*))?/);
+  if (!got) return;
+  // Some apps write the commas between the words as %2C.
+  const words = (got[1].includes(",") ? got[1].split(",").map(ownPlain) : ownPlain(got[1]).split(",")).map((w) => w.replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (!words.length) return;
+  ownWords.value = words.join("\n");
+  ownNote.value = ownPlain(got[2] || "").replace(/\s+/g, " ").slice(0, 60);
+  ownShared = true; ownLink.hidden = true;
+  ownDraw();
+  // Down to the box, and once more when the page's fonts and pictures have settled, unless the visitor
+  // has started to move the page.
+  let still = true;
+  for (const e of ["touchstart", "wheel", "keydown", "pointerdown"]) addEventListener(e, () => { still = false; }, { once: true, passive: true });
+  const down = () => { if (still) document.getElementById("your-words").scrollIntoView({ behavior: "instant" }); };
+  down();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(down));
+  if (document.readyState !== "complete") addEventListener("load", down, { once: true });
+}
+addEventListener("hashchange", ownOpen);
 ownDraw();
+ownOpen();
 // Words are measured in the sheet's own font, so measure again once it has loaded.
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(ownDraw);
 
